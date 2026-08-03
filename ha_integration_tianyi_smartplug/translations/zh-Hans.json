@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "天翼智能生活 计量插座",
+        "description": "填写小翼管家 App 的令牌与物联网账号（可从 App 数据目录 shared_prefs/config.xml 的 iot_token 与 iot_account 获取）。",
+        "data": {
+          "access_token": "iot_token（访问令牌）",
+          "iot_account": "iot_account（物联网账号）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "令牌已失效，请重新填写",
+        "data": {
+          "access_token": "新的 iot_token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "令牌无效或已过期",
+      "cannot_connect": "无法连接到天翼云",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "该账号已配置"
+    }
+  }
+}

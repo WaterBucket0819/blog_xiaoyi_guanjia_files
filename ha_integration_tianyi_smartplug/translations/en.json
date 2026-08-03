@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tianyi Smart Metering Plug",
+        "description": "Enter the token and IoT account from the XiaoYi Guanjia app (found in shared_prefs/config.xml as iot_token and iot_account).",
+        "data": {
+          "access_token": "iot_token (access token)",
+          "iot_account": "iot_account"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token expired, please re-enter",
+        "data": {
+          "access_token": "New iot_token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid or expired token",
+      "cannot_connect": "Cannot connect to Tianyi cloud",
+      "unknown": "Unknown error"
+    },
+    "abort": {
+      "already_configured": "This account is already configured"
+    }
+  }
+}
