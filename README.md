@@ -129,11 +129,11 @@ sqlite3 DeviceDLocalData.db "SELECT * FROM DeviceInfo;"
 
 ---
 
-## 第三步：卡壳一号——离线爆破，失败
+## 第三步：离线爆破，失败
 
 > **对应脚本**（`scripts/`）：`brute_xygj_sign.py`（穷举签名拼接顺序）、`brutekey.py`（穷举 AES 密钥/IV）、`testdec.py`（用候选 key/iv 试解密文）
 
-作为渗透的，第一反应当然是别急着逆向，先赌一把弱算法。我攒了一堆样本 `(sequenceNo, encryptParam, signature)`，写 Python 穷举各种 MD5 拼接顺序 + 常见密钥（空、partnerId、时间戳组合……）：
+先赌一把弱算法。我攒了一堆样本 `(sequenceNo, encryptParam, signature)`，写 Python 穷举各种 MD5 拼接顺序 + 常见密钥（空、partnerId、时间戳组合……）：
 
 ```python
 import hashlib
@@ -172,7 +172,7 @@ print(len(raw), len(raw) % 16)  # 长度是 16 的倍数
 
 ---
 
-## 第四步：卡壳二号——想动态 hook，被反调试打到怀疑人生
+## 第四步：想动态 hook，被反调试打到怀疑人生
 
 > **对应脚本**（`scripts/`）：
 > - 工具下载：`dl_tools.py`、`dl_florida.py`
