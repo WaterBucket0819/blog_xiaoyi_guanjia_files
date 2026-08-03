@@ -73,7 +73,7 @@ sqlite3 DeviceDLocalData.db "SELECT * FROM DeviceInfo;"
 
 ---
 
-## 第二步：抓包（这才是我的主场）
+## 第二步：抓包
 
 > **对应脚本**（`scripts/`）：`har1.py`（HAR 主机汇总）、`har2.py`（提取目标主机的请求/响应体）。抓包原始文件见 `captures/*.har`
 
@@ -83,7 +83,7 @@ sqlite3 DeviceDLocalData.db "SELECT * FROM DeviceInfo;"
 
 > 小白解释：MITM（中间人）抓 HTTPS，本质是抓包工具自己签一张证书冒充服务器。Android 7 以后，App 默认不信任"用户证书"，只信任"系统证书"。想让 App 的 HTTPS 被解密，就得把抓包工具的 CA 塞进系统证书目录。KernelSU 这种 root 方案可以很方便地做到（有专门的模块把用户证书挂载成系统证书）。原理见 [Android 网络安全配置](https://developer.android.com/privacy-and-security/security-config)。
 
-装好证书，抓包，第一件让我惊喜的事：**这个 App 没做证书固定（certificate pinning）**，所以 HTTPS 明文直接可见，一分钱力气没花。
+装好证书，抓包，第一件让我惊喜的事：**这个 App 没做证书固定（certificate pinning）**
 
 > 小白解释：[证书固定（certificate pinning）](https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning)是 App 把服务器证书/公钥硬编码进去，哪怕你的 CA 是系统信任的，App 也只认它自己认的那张，从而挡住 MITM。很多金融、大厂 App 都做了。这个 App 没做，属于送分。
 
@@ -422,7 +422,7 @@ JIAJU_PARTNERSECRET = "7e3e825f4f1511ea8f0a00ff52effd0b"
 
 ---
 
-## 第八步：复现验证（最有渗透味的收尾）
+## 第八步：复现验证
 
 > **对应脚本**（`scripts/`）：`dec_jiaju.py`（用 AESKEY 解 HAR 密文，8.1）、`parse_new_har.py`（解密新 HAR）、`verifysig.py`/`sig.py`（签名算法验证，8.2）、`explore_api.py`/`api_client_test.py`（纯 Python 直连云端复现，8.3）
 
